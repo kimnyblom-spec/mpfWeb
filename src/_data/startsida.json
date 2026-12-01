@@ -71,6 +71,8 @@
   "lokal_rubrik": "Vår lokal i Rollsbo",
   "lokal_text": "Lokalen har plats för upp till 45 personer och passar perfekt för privata fester, företagsevent och aktiviteter. Vi har alkoholtillstånd.\n\nVi har också återkommande kreativa event som du kan boka in dig på. De annonseras först på Instagram.",
   "lokal_bild": "/img/deli.jpg",
+  "event_rubrik": "Kommande event",
+  "event_text": "Kreativa kvällar med god mat och dryck i vår lokal i Rollsbo. Platserna brukar gå åt snabbt.",
   "event_bild": "/img/event.jpg",
   "butik_rubrik": "Ost, keramik och gå-bort-presenter",
   "butik_text": "Vi har ett litet utbud av våra favoritprodukter och porslin. Hör av dig, så sätter vi ihop en fin presentkorg efter din budget.",
@@ -134,6 +136,12 @@
       "vem": "Jessica",
       "kalla": "40års fest Göteborg",
       "tjanst": "Catering"
+    },
+    {
+      "citat": "Beställde korg och fick en mycket fin låda med många olika godsaker. Trevliga tjejer. Kan rekommenderas",
+      "vem": "Britt",
+      "kalla": "Beställning av presentkorg",
+      "tjanst": ""
     }
   ],
   "om_rubrik": "Linnea & Matilda",
@@ -148,7 +156,5 @@
       "namn": "Matilda",
       "text": "Utbildad kostekonom från Hälsingland, med erfarenhet från lunch-, à la carte- och förskolekök. Hon har en fantastisk \"hur svårt kan det vara\"-gen och löser det mesta galant. Hon har skrivit många recept men kan i stort sett inte följa ett – det brukar också lösa sig."
     }
-  ],
-  "event_rubrik": "Kommande event",
-  "event_text": "Kreativa kvällar med god mat och dryck i vår lokal i Rollsbo. Platserna brukar gå åt snabbt."
+  ]
 }
