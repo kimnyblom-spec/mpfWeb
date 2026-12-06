@@ -195,42 +195,56 @@
       anpassaFormular();
     }).catch(() => {});
   }
-  // Anmälan till event med antal platser bokas via hemsidans bokningssystem,
-  // och skickas sedan som vanligt vidare som mejl.
+  // Formuläret skickas till /api/forfragan, som kontrollerar uppgifterna på servern och
+  // lämnar över till Netlify Forms (mejl + appen). Anmälan till event bokas först i
+  // hemsidans bokningssystem. Utan JavaScript postas formuläret direkt till /api/forfragan.
   document.getElementById('offertformular')?.addEventListener('submit', async e => {
-    const f = e.currentTarget;
-    const opt = f.querySelector('select[name="event"]:not(:disabled)')?.selectedOptions[0];
-    if (!opt || !opt.dataset.ev || f.dataset.skickar === 'vanligt') return;
     e.preventDefault();
+    const f = e.currentTarget;
     if (f.dataset.skickar) return;
     const fel = f.querySelector('.form-fel'), knapp = f.querySelector('.form-skicka'), knapptext = knapp.textContent;
     const visaFel = t => { fel.textContent = t; fel.hidden = false; fel.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
-    const data = Object.fromEntries(new FormData(f));
-    const ko = !!opt.dataset.full;
-    f.dataset.skickar = '1'; knapp.disabled = true; knapp.textContent = 'Skickar …';
-    const mejla = async (status) => {
-      f.querySelector('input[name="bokning"]').value = status;
-      await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() }).catch(() => {});
-    };
-    try {
-      const r = await fetch('/api/boka', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, event: opt.dataset.ev, ko }) });
+    const opt = f.querySelector('select[name="event"]:not(:disabled)')?.selectedOptions[0];
+    const bokningFalt = f.querySelector('input[name="bokning"]');
+    const skicka = async () => {
+      const r = await fetch('/api/forfragan', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(f))) });
       const svar = await r.json().catch(() => ({}));
-      if (r.ok && svar.ok) {
-        await mejla(svar.ko ? 'Kö (finns i bokningslistan)' : 'Bokad (finns i bokningslistan)');
-        location.href = '/tack/?anmalan=' + (svar.ko ? 'ko' : 'bokad');
-        return;
-      }
-      if (r.status >= 500 || !svar.fel) throw new Error();
+      if (!r.ok || !svar.ok) throw new Error(svar.fel || 'Förfrågan kunde inte skickas just nu. Försök igen, eller ring oss.');
+    };
+    const klar = () => { delete f.dataset.skickar; knapp.disabled = false; if (knapp.textContent === 'Skickar …') knapp.textContent = knapptext; };
+    f.dataset.skickar = '1'; knapp.disabled = true; knapp.textContent = 'Skickar …'; fel.hidden = true;
+
+    // Vanlig förfrågan (eller event utan bokningssystem)
+    if (!opt || !opt.dataset.ev) {
+      bokningFalt.value = '';
+      try { await skicka(); location.href = '/tack/'; } catch (err) { visaFel(err.message); klar(); }
+      return;
+    }
+
+    // Anmälan till event: boka platser först
+    const ko = !!opt.dataset.full;
+    let svar = {}, r;
+    try {
+      r = await fetch('/api/boka', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...Object.fromEntries(new FormData(f)), event: opt.dataset.ev, ko }) });
+      svar = await r.json().catch(() => ({}));
+    } catch { r = null; }
+    if (r && r.ok && svar.ok) {
+      bokningFalt.value = svar.ko ? 'Kö (finns i bokningslistan)' : 'Bokad (finns i bokningslistan)';
+      await skicka().catch(() => {}); // platsen är redan bokad – mejlet är bara en avisering
+      location.href = '/tack/?anmalan=' + (svar.ko ? 'ko' : 'bokad');
+      return;
+    }
+    if (r && r.status < 500 && svar.fel) {
       if (svar.kvar === 0) { opt.dataset.full = '1'; opt.dataset.kvar = 0; opt.textContent = opt.value + ' (fullbokat – kö)'; }
       else if (svar.kvar) opt.dataset.kvar = svar.kvar;
       anpassaFormular();
       visaFel(svar.fel + (svar.kvar === 0 ? ' Klicka på knappen igen så ställer du dig i kö.' : ''));
-    } catch {
-      // Bokningssystemet svarar inte: skicka som vanligt mejl, så att anmälan inte försvinner
-      f.querySelector('input[name="bokning"]').value = 'EJ registrerad i bokningslistan – lägg in den för hand';
-      f.dataset.skickar = 'vanligt'; f.submit(); return;
+      klar();
+      return;
     }
-    delete f.dataset.skickar; knapp.disabled = false; if (knapp.textContent === 'Skickar …') knapp.textContent = knapptext;
+    // Bokningssystemet svarar inte: skicka som vanlig förfrågan, så att anmälan inte försvinner
+    bokningFalt.value = 'EJ registrerad i bokningslistan – lägg in den för hand';
+    try { await skicka(); location.href = '/tack/'; } catch (err) { visaFel(err.message); klar(); }
   });
   if (location.hash === '#offertformular') addEventListener('load', () => tillFormular(false));
   // Omdömen: "Läs mer" för långa texter, och karusell som rullar av sig själv när det finns fler än tre

@@ -1,5 +1,6 @@
-<form class="form" id="offertformular" name="offert" method="POST" action="/tack/" data-netlify="true" netlify-honeypot="bot-field">
-  <input type="hidden" name="form-name" value="offert">
+{#- Skickas till /api/forfragan som kontrollerar uppgifterna och sedan lämnar över till Netlify Forms.
+    Själva Netlify-formuläret "offert" registreras på /formular/offert/ (inte länkad). #}
+<form class="form" id="offertformular" name="offert" method="POST" action="/api/forfragan">
   <p class="hidden-field"><label>Fyll inte i detta fält: <input name="bot-field"></label></p>
   <h3 class="form-rubrik">Offertförfrågan</h3>
   <label>Vad gäller det?

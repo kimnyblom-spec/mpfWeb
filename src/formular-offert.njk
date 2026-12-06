@@ -1,0 +1,24 @@
+---
+permalink: /formular/offert/
+eleventyExcludeFromCollections: true
+noindex: true
+---
+{#- Registrerar Netlify-formuläret "offert" vid bygget. Besökarna fyller i formuläret i
+    offertform.njk, som skickas via /api/forfragan (kontroll på servern) och sedan hit till Netlify Forms.
+    Fälten måste stämma med det som /api/forfragan skickar vidare. -#}
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Formulär</title></head>
+<body>
+<form name="offert" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field">
+  <select name="typ"><option>-</option></select>
+  <select name="event"><option>-</option></select>
+  <input type="date" name="datum">
+  <input type="number" name="antal">
+  <input type="text" name="namn">
+  <input type="email" name="epost">
+  <input type="tel" name="telefon">
+  <textarea name="meddelande"></textarea>
+  <input type="hidden" name="bokning">
+</form>
+</body></html>
