@@ -7,7 +7,7 @@ medverkande: Lih Keramik
 kapacitet: 30
 status: platser
 kort: Forma din egen keramik tillsammans med Lih Keramik & ät god plockmat från Mat på fat.
-bild: ''
+bild: /uploads/img_0755.webp
 bildtext: Handdrejad keramik och penslar på ett bord
 utkast: false
 ---
