@@ -6,7 +6,7 @@ pris: 399 kr/person
 medverkande: Lih keramik
 kapacitet: 30
 status: platser
-kort: Kom & forma din egen keramik & ät god plockmat från oss
+kort: Måla handdrejad keramik från Lih keramik & ät god plockmat
 bild: /uploads/img_0756.webp
 bildtext: Keramiker och plockmat
 utkast: false
