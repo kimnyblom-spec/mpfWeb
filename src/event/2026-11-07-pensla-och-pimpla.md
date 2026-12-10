@@ -1,23 +1,27 @@
 ---
-title: Pensla & Pimpla
-datum: 2026-02-24
+title: Plock & keramik
+datum: 2026-01-28
 tid: 18.00–20.30
-pris: 399 kr/person
+pris: 595 kr/person
 medverkande: Lih Keramik
 kapacitet: 30
 status: platser
-kort: Måla din egen keramik tillsammans med Lih Keramik & ät god plockmat från Mat på fat.
-bild: /uploads/pensla-och-pimpla.webp
+kort: Forma din egen keramik tillsammans med Lih Keramik & ät god plockmat från Mat på fat.
+bild: ''
 bildtext: Handdrejad keramik och penslar på ett bord
 utkast: false
 ---
 
-En kreativ kväll hos oss på Bultgatan 27A, där vi tillsammans med Lisen från Lih Keramik målar på färdiga, handdrejade keramikalster. Lisen tar med sig keramiken, färgerna och all kunskap du behöver.
+Har du lovat dig själv att vara mer kreativ 2027?
 
-**I priset ingår** instruktioner, material, bränning & glasering. Samt god plockmat under kvällen.
+Gå på flera roliga dater? 
 
-**Keramiken** väljer du själv på plats, kanske en kopp, en liten skål eller ett fat. Den kostar 79–299 kr/st och betalas separat. Lisen glaserar och bränner dina alster, och några veckor senare kan du hämta dem.
+Träffa kompisarna mer? 
+
+Nu släpper vi äntligen platserna till vårens keramikevent - en kväll hos oss på Bultgatan 27A där @lih_keramik tar med sig leran och instruerar er i hur ni skapar era egna föremål!  
+
+Det kostar 595kr per person och då ingår god plockmat, ostar, chark från oss - lera och instruktioner samt ett bränt och glaserat alster från Lisen (vill man bränna och glasera fler grejer tillkommer en liten kostnad) klockan 18-20.30! 
 
 Det finns också vin, bubbel, öl och alkoholfria alternativ att köpa på plats.
 
-Ta med en kompis, kollega eller dejt, eller kom själv. Begränsat antal platser.
+Ta med en kompis, kollega eller dejt, eller köp i julklapp. Begränsat antal platser.
