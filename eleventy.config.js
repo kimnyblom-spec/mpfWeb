@@ -37,6 +37,14 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("tjanst", (api) =>
     api.getFilteredByGlob("src/tjanster/*.md").filter((p) => p.data.visa !== false).sort((a, b) => (a.data.ordning ?? 99) - (b.data.ordning ?? 99))
   );
+  // Adresser till dolda tjänstesidor: kort på startsidan som länkar hit visas inte förrän sidan visas igen
+  eleventyConfig.addCollection("doldaTjanster", (api) =>
+    api.getFilteredByGlob("src/tjanster/*.md").filter((p) => p.data.visa === false).map((p) => `/${p.data.adress || p.page.fileSlug}/`)
+  );
+  // Menykategorier som hör till dolda tjänstesidor: de menyerna visas inte heller på startsidan
+  eleventyConfig.addCollection("doldaMenykategorier", (api) =>
+    api.getFilteredByGlob("src/tjanster/*.md").filter((p) => p.data.visa === false && p.data.menykategori).map((p) => p.data.menykategori)
+  );
   // Event: alla som inte är utkast, närmast först. Passerade event tas bort när sidan byggs
   // (och döljs dessutom i besökarens webbläsare dagen efter, ifall sidan inte byggts om sedan dess).
   const idag = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Stockholm" }).format(new Date());
@@ -58,6 +66,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("isodatum", (d) => new Date(d).toISOString().slice(0, 10));
   eleventyConfig.addFilter("tel", (s) => "+46" + String(s || "").replace(/\D/g, "").replace(/^0/, ""));
   eleventyConfig.addFilter("synliga", (rows) => (rows || []).filter((r) => r && String(r.pris || "").trim() !== ""));
+  eleventyConfig.addFilter("utanKategorier", (menyer, kat) => (menyer || []).filter((m) => !(kat || []).includes(m.data.kategori)));
   eleventyConfig.addFilter("medKategori", (menyer, kat) => (menyer || []).filter((m) => m.data.kategori === kat));
   // Finns sidan med den här adressen (dvs. är den inte dold)?
   eleventyConfig.addFilter("harUrl", (sidor, url) => !!url && (sidor || []).some((p) => p.url === url));
