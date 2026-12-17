@@ -1,7 +1,7 @@
 ---
 title: Ölprovning med Hantverksbira
 datum: 2027-03-05
-tid: 18.30 - 20.30
+tid: 18.00- 20.30
 pris: 595kr/person
 medverkande: Hantverksbira
 kapacitet: 30
