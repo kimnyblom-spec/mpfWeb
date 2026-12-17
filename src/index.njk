@@ -73,11 +73,12 @@ harKontakt: true
     </div>
     {%- endif %}
 
-    {%- if synlighet.menyer and collections.menyer.length %}
+    {%- set startmenyer = collections.menyer | utanKategorier(collections.doldaMenykategorier) %}
+    {%- if synlighet.menyer and startmenyer.length %}
     <div class="menus" id="menyer">
       <h3>Menyförslag</h3>
       <div class="menu-grid">
-        {%- for m in collections.menyer %}
+        {%- for m in startmenyer %}
         <article class="menu-card">
           {% if m.data.kategori %}<p class="eyebrow">{{ m.data.kategori }}</p>{% endif %}
           <h4>{{ m.data.title }}</h4>

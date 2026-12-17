@@ -8,6 +8,8 @@ ingress: Buffé, plockmat, snittar och studenttårta till studentmottagningen el
 bild: /img/deli.jpg
 bildtext: Långbord utomhus dukat med smårätter, ost och vindruvor
 menykategori: Student
+visa_menyer: true
+meny_rubrik: Studentmenyn 2027 – 3–13 juni
 formval: Studentcatering
 visa: false
 fokus: false
@@ -20,6 +22,8 @@ punkter:
   - Upphämtning i Rollsbo, leverans eller personal på plats
   - Hyr vår lokal i Rollsbo för upp till 45 gäster
 fragor:
+  - fraga: Vad kostar studentcatering?
+    svar: Vår studentmeny 2027 har två bufféer, Goa grejer 1 för 295 kr per person och Goa grejer 2 för 349 kr per person. Till minglet finns en ost- och charklåda för 135 kr per person (1 350 kr per låda för tio personer), och till efterrätt brownie med hallonmousse och färska jordgubbar för 40 kr styck. Alla priser är inklusive moms.
   - fraga: Hur långt i förväg ska man boka catering till studenten?
     svar: Så tidigt som möjligt. Studentveckorna i juni är en av årets mest intensiva perioder och många mottagningar ligger samma dagar. Hör av er när ni vet datum, gärna redan under våren.
   - fraga: Vad brukar man servera på en studentmottagning?
@@ -48,6 +52,10 @@ På en studentmottagning kommer och går gästerna under eftermiddagen. Därför
 ## Mat till studentfesten
 
 Blir det fest på kvällen med kompisar eller släkt? Vi gör också mat till studentfester – från en matig buffé till ett plockbord som räcker hela kvällen. Har ni ingen plats kan festen hållas i vår lokal i Rollsbo med plats för upp till 45 gäster.
+
+## Studentmenyn 2027
+
+Längre ner på sidan hittar ni årets studentmeny: två bufféer, en ost- och charklåda till minglet och en efterrätt. Menyn gäller **3–13 juni 2027**, och alla priser är inklusive moms.
 
 ## Boka i god tid
 

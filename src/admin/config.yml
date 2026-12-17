@@ -134,6 +134,8 @@ collections:
         widget: select
         required: false
         options: [Fest, Företag, Bröllop, Minnesstund, Student, Privat kock, Tårtor & fika, Övrigt]
+      - { name: meny_rubrik, label: Rubrik ovanför menyerna, widget: string, required: false, hint: "T.ex. Studentmenyn 2027. Lämna tomt för Exempel på menyer." }
+      - { name: visa_menyer, label: Visa menyerna på den här sidan, widget: boolean, default: false, required: false, hint: "Visar menyerna i kategorin ovan på sidan, även om menyer är avstängda på resten av hemsidan." }
       - name: formval
         label: Förvalt val i offertformuläret
         widget: select

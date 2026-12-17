@@ -43,10 +43,11 @@ layout: base.njk
 {%- endif %}
 
 {%- set relmenyer = collections.menyer | medKategori(menykategori) %}
-{%- if synlighet.menyer and relmenyer.length %}
+{%- set menyerPa = (synlighet.menyer or visa_menyer) and relmenyer.length %}
+{%- if menyerPa %}
 <section class="section section-alt">
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Menyförslag</p><h2>Exempel på menyer</h2></div>
+    <div class="section-head"><p class="eyebrow">Menyförslag</p><h2>{{ meny_rubrik or "Exempel på menyer" }}</h2></div>
     <div class="menu-grid">
       {%- for m in relmenyer %}
       <article class="menu-card">
@@ -71,7 +72,7 @@ layout: base.njk
   </div>
 </section>
 {%- endif %}
-{%- set visaMenyer = synlighet.menyer and relmenyer.length %}
+{%- set visaMenyer = menyerPa %}
 {%- if fragor.length %}
 <section class="section{% if not visaMenyer %} section-alt{% endif %}">
   <div class="wrap narrow">
