@@ -61,21 +61,19 @@ p { margin: 0 0 1em; }
 /* Header */
 .site-header {
   position: sticky; top: 0; z-index: 10;
-  background: var(--olive-dark); color: #f3ede2;
-  box-shadow: 0 2px 14px rgba(30, 35, 25, .22);
+  background: #e3d5bf;
+  border-bottom: 1px solid #cdbb9f;
+  box-shadow: 0 2px 10px rgba(60, 50, 30, .08);
 }
-.site-header .brand img { filter: brightness(0) invert(.94) sepia(.15); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 84px; }
 .brand { display: flex; flex-direction: column; text-decoration: none; line-height: 1; }
 .brand img { height: 50px; width: auto; }
 @media (max-width: 1100px) { .brand img { height: 40px; } }
 .nav { display: flex; align-items: center; gap: 1.8rem; }
 .nav a:not(.btn) { text-decoration: none; font-size: .95rem; font-weight: 400; }
-.nav a:not(.btn):hover { color: #f1c9ae; }
-.nav .btn { background: var(--cream); color: var(--olive-dark); border-color: var(--cream); }
-.nav .btn:hover { background: #fff; border-color: #fff; }
+.nav a:not(.btn):hover { color: var(--terracotta); }
 .nav-toggle { display: none; background: none; border: 0; padding: 8px; cursor: pointer; }
-.nav-toggle span { display: block; width: 24px; height: 2px; background: #f3ede2; margin: 5px 0; }
+.nav-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; }
 
 /* Hero */
 .hero { position: relative; min-height: min(86vh, 760px); display: flex; align-items: flex-end; color: #fff; }
@@ -181,10 +179,10 @@ p { margin: 0 0 1em; }
   .nav-toggle { display: block; }
   .nav {
     position: absolute; top: 84px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0;
-    background: var(--olive-dark); border-top: 1px solid rgba(243, 237, 226, .15); box-shadow: 0 10px 20px rgba(30, 35, 25, .25); padding: 8px 16px 20px; display: none;
+    background: #e3d5bf; border-bottom: 1px solid #cdbb9f; padding: 8px 16px 20px; display: none;
   }
   .nav.open { display: flex; }
-  .nav a:not(.btn) { padding: 12px 0; border-bottom: 1px solid rgba(243, 237, 226, .15); }
+  .nav a:not(.btn) { padding: 12px 0; border-bottom: 1px solid #cdbb9f; }
   .nav .btn { margin-top: 16px; text-align: center; }
   .hero { min-height: 78vh; }
   .hero-content { padding-block: 48px; }
