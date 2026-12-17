@@ -37,6 +37,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("tjanst", (api) =>
     api.getFilteredByGlob("src/tjanster/*.md").filter((p) => p.data.visa !== false).sort((a, b) => (a.data.ordning ?? 99) - (b.data.ordning ?? 99))
   );
+  // Adresser till dolda tjänstesidor: kort på startsidan som länkar hit visas inte förrän sidan visas igen
+  eleventyConfig.addCollection("doldaTjanster", (api) =>
+    api.getFilteredByGlob("src/tjanster/*.md").filter((p) => p.data.visa === false).map((p) => `/${p.data.adress || p.page.fileSlug}/`)
+  );
   // Event: alla som inte är utkast, närmast först. Passerade event tas bort när sidan byggs
   // (och döljs dessutom i besökarens webbläsare dagen efter, ifall sidan inte byggts om sedan dess).
   const idag = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Stockholm" }).format(new Date());

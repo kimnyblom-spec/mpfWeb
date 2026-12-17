@@ -50,9 +50,9 @@ harKontakt: true
       <p class="intro">{{ s.catering_intro }}</p>
     </div>
     <div class="services">
-      {%- for t in s.tjanster %}
+      {%- for t in s.tjanster %}{% if not (t.lank and t.lank in collections.doldaTjanster) %}
       <article><h3>{% set ok = collections.tjanst | harUrl(t.lank) %}{% if ok %}<a href="{{ t.lank }}">{{ t.rubrik }}</a>{% else %}{{ t.rubrik }}{% endif %}</h3><p>{{ t.text }}</p>{% if ok %}<a class="link" href="{{ t.lank }}">Läs mer →</a>{% endif %}</article>
-      {%- endfor %}
+      {%- endif %}{% endfor %}
     </div>
 
     {%- if synlighet.priser and prisrader.length %}
