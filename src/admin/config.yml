@@ -101,7 +101,7 @@ collections:
       - name: kategori
         label: Kategori
         widget: select
-        options: [Fest, Företag, Bröllop, Minnesstund, Privat kock, Tårtor & fika, Övrigt]
+        options: [Fest, Företag, Bröllop, Minnesstund, Student, Privat kock, Tårtor & fika, Övrigt]
       - { name: beskrivning, label: Kort beskrivning, widget: string, required: false, hint: "T.ex. Från 295 kr/person, minst 15 personer" }
       - { name: pdf, label: Meny som PDF, widget: file, required: false }
       - { name: ordning, label: Ordning, widget: number, value_type: int, default: 10, required: false, hint: "Lägre nummer visas först." }
@@ -133,11 +133,11 @@ collections:
         label: Visa menyer i kategorin
         widget: select
         required: false
-        options: [Fest, Företag, Bröllop, Minnesstund, Privat kock, Tårtor & fika, Övrigt]
+        options: [Fest, Företag, Bröllop, Minnesstund, Student, Privat kock, Tårtor & fika, Övrigt]
       - name: formval
         label: Förvalt val i offertformuläret
         widget: select
-        options: ["Catering – fest", "Catering – företag", "Företagsevent i er lokal", "Bröllop", "Minnesstund", "Tårta / efterrätt", "Privat kock", "Hyra lokalen / event", "Presentkorg", "Annat"]
+        options: ["Catering – fest", "Catering – företag", "Företagsevent i er lokal", "Bröllop", "Minnesstund", "Studentcatering", "Tårta / efterrätt", "Privat kock", "Hyra lokalen / event", "Presentkorg", "Annat"]
       - { name: visa, label: Visa sidan på hemsidan, widget: boolean, default: true, hint: "Stäng av för att dölja sidan helt, också för Google. Innehållet sparas." }
       - { name: visa_event, label: Visa kommande event på sidan, widget: boolean, default: false, required: false, hint: "T.ex. på sidan om lokalen." }
       - { name: meny_namn, label: Namn i huvudmenyn, widget: string, required: false, hint: "Fyll i för att visa sidan i menyn högst upp, t.ex. Bröllop. Lämna tomt för att inte visa den där." }
