@@ -9,7 +9,7 @@ bild: /img/deli.jpg
 bildtext: Långbord utomhus dukat med smårätter, ost och vindruvor
 menykategori: Student
 formval: Studentcatering
-visa: true
+visa: false
 fokus: false
 ordning: 7
 punkter:
